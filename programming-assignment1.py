@@ -52,19 +52,25 @@ def compute_softmax_loss(W, X, y, reg):
     # regularization!                                                           #
     #############################################################################
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    # compute the cross entropy loss
+    scores = np.dot(X, W)
+    exp = np.exp(scores)
+    logSumExp = np.log(np.sum(exp, axis = 1))
+    trueClassLogit = scores[np.arange(X.shape[0]), y]
+    crossEntropy = np.sum(trueClassLogit - logSumExp) * (-1) / X.shape[0]
+
+    # loss = cross entropy loss + L2 regularization
+    sumSquaredWeights = np.sum(np.square(W))
+    regularization = 0.5 * reg * sumSquaredWeights
+    loss = crossEntropy + regularization
+
+    # compute dw
+    prob = exp / np.sum(exp, axis = 1).reshape(-1,1)
+    classIndicatorMatrix = np.zeros((scores.shape[0], scores.shape[1]))
+    classIndicatorMatrix[np.arange(X.shape[0]), y] = 1
+    dW_crossEntropy = np.dot(X.T, (prob - classIndicatorMatrix)) / X.shape[0]
+    dW_regularization = reg * W
+    dW = dW_crossEntropy + dW_regularization
 
     #############################################################################
     #                          END OF YOUR CODE                                 #
