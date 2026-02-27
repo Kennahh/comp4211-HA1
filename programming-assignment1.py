@@ -1,4 +1,12 @@
 """
+Student Name: HE Pui San
+Student ID: 21011480
+Assignment #: HA1
+Student Email: psheaa@connect.ust.hk
+Course Name: COMP4211 Machine Learning
+"""
+
+"""
            Programming Assignment 1
          
 
