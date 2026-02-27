@@ -73,9 +73,9 @@ def compute_softmax_loss(W, X, y, reg):
     loss = crossEntropy + regularization
 
     # compute dw
-    prob = exp / np.sum(exp, axis = 1).reshape(-1,1)
-    classIndicatorMatrix = np.zeros((scores.shape[0], scores.shape[1]))
-    classIndicatorMatrix[np.arange(X.shape[0]), y] = 1
+    prob = exp / np.sum(exp, axis = 1).reshape(-1,1)  # compute the probability of each class
+    classIndicatorMatrix = np.zeros((scores.shape[0], scores.shape[1]))  # initialize the matrix
+    classIndicatorMatrix[np.arange(X.shape[0]), y] = 1  # a matrix to indicate the true class for each example
     dW_crossEntropy = np.dot(X.T, (prob - classIndicatorMatrix)) / X.shape[0]
     dW_regularization = reg * W
     dW = dW_crossEntropy + dW_regularization
